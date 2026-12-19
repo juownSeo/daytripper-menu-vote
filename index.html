@@ -235,14 +235,8 @@ const CONFIG={
   DEADLINE:'2026-12-23T23:59:59+09:00',
   POLL_MS:6000
 };
-// 배경음악 3곡 (열 때마다 순서가 섞여요). 둘 중 한 가지 방식으로 넣으면 돼요.
-//  - 음악 파일: music 폴더에 mp3를 넣고 {title:'곡 제목', file:'music/파일이름.mp3'}
-//  - 유튜브: 공식 영상 주소 끝의 ID로 {title:'곡 제목', youtube:'영상ID'}  (예: youtu.be/abc123XYZ → 'abc123XYZ')
-const TRACKS=[
- {title:'Fujii Kaze — Just the Two of Us',youtube:'LRqKVggwhpk'},
- {title:'d4vd — Here With Me',youtube:'Ip6cw8gfHHI'},
- {title:'Ravyn Lenae — Love Me Not (feat. Rex Orange County)',youtube:'ES5nF0bvCtc'}
-];
+// 배경음악: 유튜브 재생목록을 그대로 틀어요. 재생목록에서 곡을 바꾸면 페이지도 자동으로 따라가요(공개/일부공개 재생목록이어야 해요).
+const PLAYLIST='PLAjMT4ThNwAE';
 const PHOTOS=[["P1035973-2",1080,1080],["P1035973-3",1080,1080],["P1035973",1080,1080],["P1035977-2",1080,1080],["P1035977-3",1080,1080],["P1035977",1080,1080],["P1035983-2",1080,721],["P1035983-3",1080,721],["P1035983-4",1080,721],["P1035983",1080,721],["P1035986-2",1080,1080],["P1035986-3",1080,1080],["P1035986",1080,1080],["P1036001-3",1080,1080],["P1036001",1080,1080],["P1036002-2",1080,1080],["P1036002-3",1080,1080],["P1036002",1080,1080],["P1036004",1080,1080],["P1036016-2",1080,1080],["P1036016-3",1080,1080],["P1036016",1080,1080],["P1036030-3",1080,1080],["P1036030",1080,1080],["P1036032-2",1080,1080],["P1036032",1080,1080],["P1036051-2",1080,1080],["P1036051",1080,1080]].map((p,i)=>({id:p[0],w:p[1],h:p[2],no:String(i+1).padStart(2,'0')}));
 
 const $=id=>document.getElementById(id);
@@ -459,50 +453,48 @@ function paintClosed(){
  $('tickTxt').textContent='* 주문 마감! 최종 결과가 나왔어요. 댓글은 계속 남길 수 있어요';
 }
 
-// BGM: 유튜브 3곡을 열 때마다 섞어서 차례로 재생. 곡이 끝나면 다음 곡.
+// BGM: 재생목록을 섞어서 재생. 곡이 끝나면 재생목록의 다음 곡으로(마지막 곡 뒤엔 처음으로).
 // 휴대폰 브라우저는 소리 있는 재생을 '사람이 직접 누른 순간'에만 허락해서, 플레이어를 미리 준비해 두고 터치 순간 바로 재생한다.
 // 그래도 막히면(주로 아이폰) 작은 영상 창을 펼쳐 '영상 한 번 눌러주세요'를 띄운다.
-const list=TRACKS.filter(t=>t.youtube);
-for(let i=list.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[list[i],list[j]]=[list[j],list[i]]}
-let cur=0,playing=false,yt=null,ready=false,want=false,userOff=false,checkT=null,autoOpened=false;
+let playing=false,yt=null,ready=false,want=false,userOff=false,checkT=null,autoOpened=false,started=false;
 const mini=$('mini'),bgm=$('bgm'),mTitle=$('mTitle');
-if(!list.length){bgm.textContent='♪ 라디오 준비 중';bgm.disabled=true}
+if(!PLAYLIST){bgm.textContent='♪ 라디오 준비 중';bgm.disabled=true}
 function setMin(m){mini.classList.toggle('min',m);$('mExp').textContent=m?'▴':'▾'}
-function label(msg){mTitle.textContent=msg||(list[cur]?list[cur].title:'');bgm.setAttribute('aria-pressed',playing);bgm.textContent=playing?'♪ 라디오 끄기':'♪ 카페 라디오';$('mPlay').textContent=playing?'❚❚':'▶'}
+function nowTitle(){try{return (yt.getVideoData()||{}).title||''}catch(e){return ''}}
+function label(msg){mTitle.textContent=msg||nowTitle();bgm.setAttribute('aria-pressed',playing);bgm.textContent=playing?'♪ 라디오 끄기':'♪ 카페 라디오';$('mPlay').textContent=playing?'❚❚':'▶'}
 function initYT(){
- if(yt||!list.length)return;
+ if(yt||!PLAYLIST)return;
  window.onYouTubeIframeAPIReady=()=>{
-  yt=new YT.Player('yt',{width:200,height:113,videoId:list[cur].youtube,playerVars:{playsinline:1,rel:0,modestbranding:1},
-   events:{onReady:()=>{ready=true;if(want)tryPlay()},
+  yt=new YT.Player('yt',{width:200,height:113,playerVars:{listType:'playlist',list:PLAYLIST,playsinline:1,rel:0,modestbranding:1},
+   events:{onReady:()=>{ready=true;try{yt.setLoop(true);yt.setShuffle(true)}catch(e){}if(want)tryPlay()},
     onStateChange:e=>{
      if(e.data===1){playing=true;clearTimeout(checkT);label();if(autoOpened){autoOpened=false;setTimeout(()=>setMin(true),1500)}}
      else if(e.data===2){playing=false;label()}
-     else if(e.data===0){cur=(cur+1)%list.length;yt.loadVideoById(list[cur].youtube);label()}
-    }}});
+    },
+    onError:()=>{try{yt.nextVideo()}catch(e){}}}});
  };
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
 function tryPlay(){
  want=true;mini.hidden=false;
  if(!ready){label('불러오는 중…');return}
- const id=list[cur].youtube;
- const vid=(yt.getVideoData&&yt.getVideoData().video_id)||'';
- if(vid===id)yt.playVideo();else yt.loadVideoById(id);
+ if(!started){started=true;const n=(yt.getPlaylist()||[]).length;if(n>1){const r=new Uint32Array(1);crypto.getRandomValues(r);yt.playVideoAt(r[0]%n)}else yt.playVideo()}
+ else yt.playVideo();
  label();
  clearTimeout(checkT);
  checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st!==1&&st!==3){playing=false;autoOpened=true;setMin(false);label('▶ 영상 화면을 한 번 눌러주세요')}},1800);
 }
 function stop(){want=false;clearTimeout(checkT);if(yt&&ready)yt.pauseVideo();playing=false;label()}
-function toggle(){if(!list.length)return;if(playing||want&&!ready){stop()}else tryPlay()}
+function toggle(){if(!PLAYLIST)return;if(playing||want&&!ready){stop()}else tryPlay()}
 bgm.addEventListener('click',()=>{userOff=playing;toggle()});
 $('mPlay').addEventListener('click',toggle);
-$('mNext').addEventListener('click',()=>{cur=(cur+1)%list.length;if(ready){yt.loadVideoById(list[cur].youtube);label()}});
+$('mNext').addEventListener('click',()=>{if(ready){yt.nextVideo();started=true}});
 $('mExp').addEventListener('click',()=>setMin(!mini.classList.contains('min')));
 // 첫 터치(좋아요 포함) 때 라디오 자동 시작
-const kick=e=>{if(e.target.closest&&e.target.closest('#bgm,#mini'))return;removeEventListener('pointerdown',kick,true);if(!playing&&!userOff&&list.length)tryPlay()};
+const kick=e=>{if(e.target.closest&&e.target.closest('#bgm,#mini'))return;removeEventListener('pointerdown',kick,true);if(!playing&&!userOff&&PLAYLIST)tryPlay()};
 addEventListener('pointerdown',kick,true);
 // 플레이어는 페이지가 뜬 뒤 미리 준비해 둔다(재생은 터치할 때)
-if(list.length)setTimeout(initYT,800);
+if(PLAYLIST)setTimeout(initYT,800);
 
 // 시작
 say('');render();tickClock();setInterval(tickClock,1000);
