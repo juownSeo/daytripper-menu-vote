@@ -228,10 +228,11 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:28px 18px 8px}
 #mini .ctl button{width:36px;height:36px;flex:none;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:var(--bg)}
 #mTitle{flex:1;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ytbox{padding:8px 8px 0}
-#mini.min #ytbox{height:0;width:0;padding:0;overflow:hidden}
+#mini.min #ytbox{position:fixed;left:0;bottom:0;width:200px;height:113px;padding:0;opacity:.01;pointer-events:none;z-index:-1}
+#mini.off{opacity:0;pointer-events:none}
 #mTitle{padding-right:4px}
 </style>
-<div id="mini" class="min" hidden>
+<div id="mini" class="min off">
  <div id="ytbox"><div id="yt"></div></div>
  <div class="ctl"><button id="mPlay" type="button" aria-label="재생/일시정지">▶</button><button id="mNext" type="button" aria-label="다음 곡">⏭</button><span id="mTitle"></span><button id="mExp" type="button" aria-label="영상 크게 보기/접기">▴</button></div>
 </div>
@@ -494,8 +495,8 @@ function initYT(){
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
 function tryPlay(){
- if(blocked){mini.hidden=false;setMin(false);return}
- want=true;mini.hidden=false;
+ if(blocked){mini.classList.remove('off');setMin(false);return}
+ want=true;mini.classList.remove('off');
  if(!ready){label('불러오는 중…');return}
  if(!started){started=true;const n=(yt.getPlaylist()||[]).length;if(n>1){const r=new Uint32Array(1);crypto.getRandomValues(r);yt.playVideoAt(r[0]%n)}else yt.playVideo()}
  else yt.playVideo();
@@ -503,7 +504,7 @@ function tryPlay(){
  const needTap=IN_APP;
  if(needTap&&!everPlayed){autoOpened=true;setMin(false);label('▶ 영상을 한 번 눌러 음악 켜기')}
  clearTimeout(checkT);
- checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st===1||st===3)return;if(needTap){autoOpened=true;setMin(false);label('광고 중이거나 멈춰 있으면 영상을 눌러주세요')}else{try{yt.playVideo()}catch(e){}}},1800);
+ checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st===1||st===3)return;autoOpened=true;setMin(false);label(needTap?'광고 중이거나 멈춰 있으면 영상을 눌러주세요':'▶ 영상을 한 번 눌러 음악 켜기')},needTap?1800:2500);
 }
 function stop(){want=false;clearTimeout(checkT);if(yt&&ready)yt.pauseVideo();playing=false;label()}
 function toggle(){if(!PLAYLIST)return;if(playing||want){stop()}else tryPlay()}
