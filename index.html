@@ -205,15 +205,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:28px 18px 8px}
 </div>
 
 <style>
-#mini{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);border-radius:18px;width:min(270px,calc(100vw - 24px));box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
-#mini .ctl{display:flex;align-items:center;gap:6px;padding:8px}
-#mini .ctl button{width:38px;height:38px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:var(--bg)}
+#mini{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:rgba(58,47,36,.92);color:var(--bg);border-radius:22px;width:min(270px,calc(100vw - 24px));box-shadow:0 6px 18px rgba(0,0,0,.2);overflow:hidden;transition:width .25s}
+#mini.min{width:auto;border-radius:999px}
+#mini.min #mTitle{max-width:96px}
+@media(max-width:600px){#mini.min #mTitle{display:none}}
+#mini .ctl{display:flex;align-items:center;gap:4px;padding:4px}
+#mini .ctl button{width:36px;height:36px;flex:none;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:var(--bg)}
 #mTitle{flex:1;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ytbox{padding:8px 8px 0}
+#mini.min #ytbox{height:0;padding:0;overflow:hidden}
+#mTitle{padding-right:4px}
 </style>
-<div id="mini" hidden>
+<div id="mini" class="min" hidden>
  <div id="ytbox" hidden><div id="yt"></div></div>
- <div class="ctl"><button id="mPlay" type="button" aria-label="재생/일시정지">▶</button><button id="mNext" type="button" aria-label="다음 곡">⏭</button><span id="mTitle"></span></div>
+ <div class="ctl"><button id="mPlay" type="button" aria-label="재생/일시정지">▶</button><button id="mNext" type="button" aria-label="다음 곡">⏭</button><span id="mTitle"></span><button id="mExp" type="button" aria-label="영상 크게 보기/접기">▴</button></div>
 </div>
 
 <script>
@@ -472,6 +477,7 @@ async function playCur(){
 function next(){cur=(cur+1)%list.length;playCur()}
 function toggle(){if(!list.length)return;if(playing){stopAll();playing=false;label()}else playCur()}
 bgm.addEventListener('click',e=>{userOff=playing;toggle()});
+$('mExp').addEventListener('click',()=>{const m=$('mini');m.classList.toggle('min');$('mExp').textContent=m.classList.contains('min')?'▴':'▾'});
 // 첫 터치(좋아요 포함) 때 라디오 자동 시작. 브라우저가 소리 있는 자동재생을 막아서, 화면을 처음 누르는 순간 켜요.
 let userOff=false;const kick=e=>{if(e.target.closest&&e.target.closest('#bgm,#mini'))return;removeEventListener('pointerdown',kick,true);if(!playing&&!userOff&&list.length)playCur()};
 addEventListener('pointerdown',kick,true);$('mPlay').addEventListener('click',toggle);$('mNext').addEventListener('click',()=>{cur=(cur+1)%list.length;playCur()});
