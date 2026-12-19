@@ -9,15 +9,14 @@
 <meta property="og:title" content="오늘의 메뉴판, 사진은 여러분이 고릅니다">
 <meta property="og:description" content="사진 탭 = 좋아요 +1 · 별로예요 −1 · 무제한 · 익명 댓글">
 <meta property="og:image" content="img/P1036016.jpg">
-<meta name="theme-color" content="#f7f4ef">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<meta name="theme-color" content="#f8f0db">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap">
 <style>
-:root{--bg:#f7f4ef;--card:#fffdf9;--ink:#24201c;--mute:#8a8178;--line:#e6dfd5;--yolk:#e9a91b;--heart:#d4553f;--soft:#f1ece4}
+:root{--bg:#f8f0db;--card:#fffaee;--ink:#3a2f24;--mute:#9a8a73;--line:#eadcbc;--yolk:#e6a419;--heart:#d4553f;--soft:#f2e6c9}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard Variable",Pretendard,system-ui,-apple-system,sans-serif;letter-spacing:-.01em;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Gowun Batang","AppleMyungjo",serif;letter-spacing:0;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .wrap{max-width:560px;margin:0 auto;padding:0 0 48px}
@@ -33,9 +32,9 @@ h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-.02em}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header{position:sticky;top:0;z-index:20;background:rgba(248,240,219,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .hd{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 18px}
-.logo{flex:1;font-weight:800;font-size:18px;letter-spacing:-.03em;line-height:1.15}
+.logo{flex:1;font-weight:700;font-size:18px;letter-spacing:-.03em;line-height:1.15}
 .logo .note{display:block;font-size:17px;font-weight:400}
 #bgm{font-size:13px;padding:6px 12px;min-height:40px}
 #bgm[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -52,7 +51,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);-webkit
 
 <style>
 .intro{padding:28px 18px 8px}
-.intro h1{font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.04em;margin:0 0 10px}
+.intro h1{font-size:30px;line-height:1.18;font-weight:700;letter-spacing:-.04em;margin:0 0 10px}
 .intro h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(233,169,27,.45) 62%)}
 .intro p{margin:0;color:var(--mute);font-size:15px}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;font-size:13px}
@@ -84,7 +83,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);-webkit
 .pod{border:0;background:none;padding:0;text-align:left}
 .pod .ph{position:relative;aspect-ratio:4/5;border-radius:14px;background:var(--soft) center/cover no-repeat;overflow:hidden;box-shadow:0 8px 20px rgba(36,32,28,.12)}
 .pod:first-child .ph{aspect-ratio:3/4}
-.medal{position:absolute;left:8px;top:8px;min-width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--card);padding:0 8px}
+.medal{position:absolute;left:8px;top:8px;min-width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);padding:0 8px}
 .pod:first-child .medal{background:var(--yolk);color:#fff}
 .pod .nm{font-size:12px;color:var(--mute);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pod .sc{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -149,8 +148,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.92);-webkit
 .act{display:flex;align-items:center;gap:8px;padding:10px 18px 0}
 .act .btn{padding:6px 14px;font-variant-numeric:tabular-nums}
 .act .up svg{color:var(--heart)}
-.score{margin-left:auto;font-size:13px;color:var(--mute)}
-.score b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;display:block}
+.hint{font-size:12px;line-height:1.3;color:var(--mute)}
+.score{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;transition:background .3s,color .3s}
+.score.jump{background:var(--yolk);color:#fff;border-color:var(--yolk);animation:jp .6s cubic-bezier(.3,1.6,.5,1)}
+.score.tick{animation:tk .25s}
+@keyframes jp{0%{transform:scale(.8)}50%{transform:scale(1.18) translateY(-3px)}100%{transform:none}}
+@keyframes tk{50%{transform:scale(1.08)}}
+.plus{position:absolute;left:50%;top:0;font-weight:700;color:var(--heart);pointer-events:none;animation:pl .7s ease-out forwards}
+@keyframes pl{0%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-34px);opacity:0}}
+.act .up{position:relative}
+.score b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;display:block}
 .score small{font-size:11px;color:var(--mute)}
 .bump{animation:bp .25s}
 @keyframes bp{50%{transform:scale(1.2)}}
@@ -263,7 +270,8 @@ $('feed').innerHTML=FEED.map(p=>`
  </div>
  <div class="act">
   <button class="btn up" type="button" data-act="up" aria-label="좋아요 +1">${iHeart}<span data-up>0</span></button>
-  <span class="score" data-score></span>
+  <span class="hint">좋아하는 만큼<br>무제한 누르기 가능</span>
+  <span class="score" data-score aria-live="polite">아직 0표</span>
  </div>
  <details class="cm" data-photo="${p.id}"><summary>${iBub}<span>댓글 <span data-cc>0</span>개</span></summary><div data-thread></div></details>
 </article>`).join('');
@@ -273,6 +281,7 @@ function burst(box,x,y,down){const s=document.createElement('span');s.className=
 function addVote(id,kind){
  if(closed)return say('주문 마감됐어요. 결과는 베스트 플레이트에서 확인하세요.');
  myLast=id;
+ if(kind==='up'){const ub=document.querySelector('#post-'+CSS.escape(id)+' .up');if(ub){const f=document.createElement('span');f.className='plus';f.textContent='+1';ub.appendChild(f);setTimeout(()=>f.remove(),700)}}
  (pending[id]=pending[id]||{up:0,down:0})[kind]++;
  if(demo){const t=server.totals[id]=server.totals[id]||{up:0,down:0};t[kind]++;pending[id][kind]--;store.set('dt_demo',server)}
  paintPost(id,true);paintPodium();scheduleFlush();
@@ -303,7 +312,7 @@ function flip(box,ids,prefix){
  kids.forEach(k=>{const d=before.get(k)-k.getBoundingClientRect().top;if(Math.abs(d)>1)k.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1.1)'})});
 }
 let prevRank={},showAll=false,sortMode='random',myLast=null,feedT=null;
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 $('lb').innerHTML=PHOTOS.map(p=>`<li id="lb-${p.id}" data-go="${p.id}"><span class="rk" data-r></span><span class="th2" style="background-image:url('img/${p.id}.jpg')"></span><span><div class="nm2">No.${p.no} <span style="color:var(--mute)">${p.id}</span></div><div class="meter"><i data-m></i></div></span><span class="pt" data-p></span></li>`).join('');
 $('lb').addEventListener('click',e=>{const li=e.target.closest('[data-go]');if(li)$('post-'+li.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
 $('more').addEventListener('click',()=>{showAll=!showAll;$('more').textContent=showAll?'10위까지만 보기':'전체 32장 다 보기';paintRanks()});
@@ -324,6 +333,12 @@ function paintRanks(){
   const pr=prevRank[id];
   if(pr&&pr!==rank&&has&&(x.t.up||x.t.down)){li.querySelector('.mv')?.remove();li.insertAdjacentHTML('beforeend',`<span class="mv ${pr>rank?'u':'d'}">${pr>rank?'▲'+(pr-rank):'▼'+(rank-pr)}</span>`);
    if(id===myLast&&pr>rank)toast(rank===1?`No.${x.p.no}, 1위로 서빙 완료!`:`No.${x.p.no} ${pr}위 → ${rank}위로 올라갔어요`)}
+  const chip=el&&el.querySelector('[data-score]');
+  if(chip){
+   const txt=(x.t.up||x.t.down)?`지금 ${rank}위`:'아직 0표';
+   if(pr&&pr>rank&&has&&(x.t.up||x.t.down)){chip.textContent=`▲${pr-rank} 지금 ${rank}위!`;chip.classList.remove('jump');void chip.offsetWidth;chip.classList.add('jump');clearTimeout(chip._t);chip._t=setTimeout(()=>{chip.classList.remove('jump');chip.textContent=`지금 ${prevRank[id]}위`},2200)}
+   else if(!chip.classList.contains('jump')){if(chip.textContent!==txt&&id===myLast){chip.classList.remove('tick');void chip.offsetWidth;chip.classList.add('tick')}chip.textContent=txt}
+  }
   prevRank[id]=rank;
  });
  flip($('lb'),r.map(x=>x.p.id),'lb-');
@@ -452,7 +467,10 @@ async function playCur(){
 }
 function next(){cur=(cur+1)%list.length;playCur()}
 function toggle(){if(!list.length)return;if(playing){stopAll();playing=false;label()}else playCur()}
-bgm.addEventListener('click',toggle);$('mPlay').addEventListener('click',toggle);$('mNext').addEventListener('click',()=>{cur=(cur+1)%list.length;playCur()});
+bgm.addEventListener('click',e=>{userOff=playing;toggle()});
+// 첫 터치(좋아요 포함) 때 라디오 자동 시작. 브라우저가 소리 있는 자동재생을 막아서, 화면을 처음 누르는 순간 켜요.
+let userOff=false;const kick=e=>{if(e.target.closest&&e.target.closest('#bgm,#mini'))return;removeEventListener('pointerdown',kick,true);if(!playing&&!userOff&&list.length)playCur()};
+addEventListener('pointerdown',kick,true);$('mPlay').addEventListener('click',toggle);$('mNext').addEventListener('click',()=>{cur=(cur+1)%list.length;playCur()});
 
 // 시작
 say('');render();tickClock();setInterval(tickClock,1000);
