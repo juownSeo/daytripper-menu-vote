@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="메뉴 사진에 좋아요·싫어요를 마음껏 누르고 익명 댓글을 남기는 사내 투표판">
 <meta property="og:title" content="데이트리퍼 천하제일 사진대회">
-<meta property="og:description" content="32장의 접시가 출전했습니다. 좋아하는 만큼 무제한으로 눌러주세요.">
+<meta property="og:description" content="28장의 접시가 출전했습니다. 좋아하는 만큼 무제한으로 눌러주세요.">
 <meta property="og:image" content="img/P1036016.jpg">
 <meta name="theme-color" content="#fbf7ec">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
 </style>
 <header>
  <div class="hd">
-  <div class="logo">데이트리퍼 천하제일 사진대회<span class="note">32장의 접시가 출전했습니다</span></div>
+  <div class="logo">데이트리퍼 천하제일 사진대회<span class="note">28장의 접시가 출전했습니다</span></div>
   <button class="btn" id="bgm" aria-pressed="false" type="button">♪ 카페 라디오</button>
  </div>
 </header>
@@ -58,6 +58,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
 .rules li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .tip{margin:14px 0 0;padding:10px 14px;background:var(--card);border-left:3px solid var(--yolk);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink)}
 .tip b{color:var(--yolk);margin-right:6px}
+.tip p{margin:0}.tip p+p{margin-top:6px}
 .clock{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
 .clock span{font-size:13px;color:var(--mute)}
 .clock b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -72,7 +73,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
   <li>연타 무제한</li>
   <li>댓글은 전부 익명</li>
  </ul>
- <p class="tip"><b>참고</b> 구도가 같은 사진인 것 같아도 색감은 달라요! 비슷해 보여도 꼼꼼히 비교해 주세요.</p>
+ <div class="tip"><p><b>참고</b>구도가 같은 사진인 것 같아도 색감은 달라요! 비슷해 보여도 꼼꼼히 비교해 주세요.</p><p><b>참고</b>화면을 터치하면 카페 라디오가 흘러나와요. 소리가 부담되면 오른쪽 위 버튼으로 꺼주세요.</p></div>
  <div class="clock"><span id="clockLbl">투표 마감까지</span><b id="clock">--</b></div>
  <div id="status">서버 연결 중…</div>
  <span class="note" id="tickTxt">* 배고플 때 누르면 점수가 후해지는 경향이 있어요</span>
@@ -131,7 +132,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
  <h2 id="h4">실시간 순위 영수증</h2>
  <div class="sub">주문 많은 순 · 손님 투표로 매 순간 바뀝니다</div>
  <ol class="lb" id="lb"></ol>
- <button class="btn" id="more" type="button">전체 32장 다 보기</button>
+ <button class="btn" id="more" type="button">전체 28장 다 보기</button>
 </section>
 <div class="tabs" role="group" aria-label="피드 정렬">
  <button class="btn" type="button" data-sort="random" aria-pressed="true">섞어서 보기</button>
@@ -230,7 +231,7 @@ const TRACKS=[
  {title:'d4vd — Here With Me',youtube:'Ip6cw8gfHHI'},
  {title:'Ravyn Lenae — Love Me Not (feat. Rex Orange County)',youtube:'ES5nF0bvCtc'}
 ];
-const PHOTOS=[["P1035973-2",1080,1080],["P1035973-3",1080,1080],["P1035973",1080,1080],["P1035977-2",1080,1080],["P1035977-3",1080,1080],["P1035977",1080,1080],["P1035983-2",1080,721],["P1035983-3",1080,721],["P1035983-4",1080,721],["P1035983",1080,721],["P1035986-2",1080,1080],["P1035986-3",1080,1080],["P1035986",1080,1080],["P1036001-3",1080,1080],["P1036001",1080,1080],["P1036002-2",1080,1080],["P1036002-3",1080,1080],["P1036002",1080,1080],["P1036004-2",1080,1080],["P1036004",1080,1080],["P1036007-2",1080,1080],["P1036007",1080,1080],["P1036016-2",1080,1080],["P1036016-3",1080,1080],["P1036016",1080,1080],["P1036030-2",1080,1080],["P1036030-3",1080,1080],["P1036030",1080,1080],["P1036032-2",1080,1080],["P1036032",1080,1080],["P1036051-2",1080,1080],["P1036051",1080,1080]].map((p,i)=>({id:p[0],w:p[1],h:p[2],no:String(i+1).padStart(2,'0')}));
+const PHOTOS=[["P1035973-2",1080,1080],["P1035973-3",1080,1080],["P1035973",1080,1080],["P1035977-2",1080,1080],["P1035977-3",1080,1080],["P1035977",1080,1080],["P1035983-2",1080,721],["P1035983-3",1080,721],["P1035983-4",1080,721],["P1035983",1080,721],["P1035986-2",1080,1080],["P1035986-3",1080,1080],["P1035986",1080,1080],["P1036001-3",1080,1080],["P1036001",1080,1080],["P1036002-2",1080,1080],["P1036002-3",1080,1080],["P1036002",1080,1080],["P1036004",1080,1080],["P1036016-2",1080,1080],["P1036016-3",1080,1080],["P1036016",1080,1080],["P1036030-3",1080,1080],["P1036030",1080,1080],["P1036032-2",1080,1080],["P1036032",1080,1080],["P1036051-2",1080,1080],["P1036051",1080,1080]].map((p,i)=>({id:p[0],w:p[1],h:p[2],no:String(i+1).padStart(2,'0')}));
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -318,7 +319,7 @@ let prevRank={},showAll=false,sortMode='random',myLast=null,feedT=null;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 $('lb').innerHTML=PHOTOS.map(p=>`<li id="lb-${p.id}" data-go="${p.id}"><span class="rk" data-r></span><span class="th2" style="background-image:url('img/${p.id}.jpg')"></span><span><div class="nm2">No.${p.no} <span style="color:var(--mute)">${p.id}</span></div><div class="meter"><i data-m></i></div></span><span class="pt" data-p></span></li>`).join('');
 $('lb').addEventListener('click',e=>{const li=e.target.closest('[data-go]');if(li)$('post-'+li.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
-$('more').addEventListener('click',()=>{showAll=!showAll;$('more').textContent=showAll?'10위까지만 보기':'전체 32장 다 보기';paintRanks()});
+$('more').addEventListener('click',()=>{showAll=!showAll;$('more').textContent=showAll?'10위까지만 보기':'전체 28장 다 보기';paintRanks()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;sortMode=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===b));orderFeed(true)});
 function orderFeed(now){
  clearTimeout(feedT);
