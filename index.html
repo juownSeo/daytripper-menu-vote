@@ -479,7 +479,7 @@ const mini=$('mini'),bgm=$('bgm'),mTitle=$('mTitle');
 if(!PLAYLIST){bgm.textContent='♪ 라디오 준비 중';bgm.disabled=true}
 function setMin(m){mini.classList.toggle('min',m);$('mExp').textContent=m?'▴':'▾'}
 function nowTitle(){try{return (yt.getVideoData()||{}).title||''}catch(e){return ''}}
-function label(msg){mTitle.textContent=msg||nowTitle();bgm.setAttribute('aria-pressed',playing);bgm.textContent=playing?'♪ 라디오 끄기':'♪ 카페 라디오';$('mPlay').textContent=playing?'❚❚':'▶'}
+function label(msg){mTitle.textContent=msg||nowTitle();const on=playing||want;bgm.setAttribute('aria-pressed',on);bgm.textContent=on?'♪ 라디오 끄기':'♪ 카페 라디오';$('mPlay').textContent=playing?'❚❚':'▶'}
 function initYT(){
  if(yt||!PLAYLIST)return;
  window.onYouTubeIframeAPIReady=()=>{
@@ -500,12 +500,12 @@ function tryPlay(){
  if(!started){started=true;const n=(yt.getPlaylist()||[]).length;if(n>1){const r=new Uint32Array(1);crypto.getRandomValues(r);yt.playVideoAt(r[0]%n)}else yt.playVideo()}
  else yt.playVideo();
  label();
- if(IN_APP&&!everPlayed){autoOpened=true;setMin(false);label('▶ 영상 화면을 한 번 눌러 음악 켜기')}
+ if(IN_APP&&!everPlayed){autoOpened=true;setMin(false);label('▶ 영상을 한 번 눌러 음악 켜기')}
  clearTimeout(checkT);
- checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st!==1&&st!==3){playing=false;autoOpened=true;setMin(false);label('▶ 영상 화면을 한 번 눌러주세요')}},1800);
+ checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st!==1&&st!==3){autoOpened=true;setMin(false);label('광고 중이거나 멈춰 있으면 영상을 눌러주세요')}},1800);
 }
 function stop(){want=false;clearTimeout(checkT);if(yt&&ready)yt.pauseVideo();playing=false;label()}
-function toggle(){if(!PLAYLIST)return;if(playing||want&&!ready){stop()}else tryPlay()}
+function toggle(){if(!PLAYLIST)return;if(playing||want){stop()}else tryPlay()}
 bgm.addEventListener('click',()=>{userOff=playing;toggle()});
 $('mPlay').addEventListener('click',toggle);
 $('mNext').addEventListener('click',()=>{if(ready){yt.nextVideo();started=true}});
