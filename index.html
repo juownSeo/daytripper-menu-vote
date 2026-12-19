@@ -165,8 +165,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
 .score small{font-size:11px;color:var(--mute)}
 .bump{animation:bp .25s}
 @keyframes bp{50%{transform:scale(1.2)}}
-.cm{padding:6px 18px 0}
-.cm summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.cm{padding:10px 18px 0}
+.cm summary{cursor:pointer;font-size:14px;color:var(--ink);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.cm summary svg{color:var(--yolk);flex:none}
+.cm summary [data-cl]{flex:1}
+.cm summary .cc{min-width:24px;height:24px;border-radius:999px;background:var(--yolk);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 7px}
+.cm summary .cc.zero{background:var(--soft);color:var(--mute)}
+.cm summary .arr{color:var(--mute);transition:transform .2s}
+.cm[open] summary .arr{transform:rotate(180deg)}
+.cm summary:active{transform:scale(.98)}
 .cm summary::-webkit-details-marker{display:none}
 .post.top .meta .rank{color:var(--ink);font-weight:700}
 .post.top1 .meta .rank{color:#fff;background:var(--yolk);border-radius:999px;padding:2px 10px}
@@ -282,7 +289,7 @@ $('feed').innerHTML=FEED.map(p=>`
   <span class="hint">좋아하는 만큼<br>무제한 누르기 가능</span>
   <span class="score" data-score aria-live="polite">아직 0표</span>
  </div>
- <details class="cm" data-photo="${p.id}"><summary>${iBub}<span>댓글 <span data-cc>0</span>개</span></summary><div data-thread></div></details>
+ <details class="cm" data-photo="${p.id}"><summary>${iBub}<span data-cl>이 사진에 한마디 남기기</span><span class="cc zero" data-cc>0</span><span class="arr" aria-hidden="true">▾</span></summary><div data-thread></div></details>
 </article>`).join('');
 
 function burst(box,x,y,down){const s=document.createElement('span');s.className='pop'+(down?' down':'');s.style.left=x+'px';s.style.top=y+'px';s.innerHTML=popSvg(down);box.appendChild(s);setTimeout(()=>s.remove(),700)}
@@ -410,9 +417,10 @@ function paintThread(host,photo){
  return list.length;
 }
 function paintComments(){
- document.querySelectorAll('details.cm').forEach(d=>{const n=paintThread(d.querySelector('[data-thread]'),d.dataset.photo);d.querySelector('[data-cc]').textContent=n});
+ document.querySelectorAll('details.cm').forEach(d=>{const n=paintThread(d.querySelector('[data-thread]'),d.dataset.photo);const cc=d.querySelector('[data-cc]');cc.textContent=n;cc.classList.toggle('zero',!n);d.querySelector('[data-cl]').textContent=d.open?'댓글 접기':(n?'댓글 '+n+'개 보러 가기':'이 사진에 한마디 남기기')});
  paintThread($('guestThread'),'all');
 }
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.cm'))return;const n=+d.querySelector('[data-cc]').textContent;d.querySelector('[data-cl]').textContent=d.open?'댓글 접기':(n?'댓글 '+n+'개 보러 가기':'이 사진에 한마디 남기기')},true);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-reply]');if(!b)return;
  const host=b.closest('[data-thread],#guestThread');const photo=host.id==='guestThread'?'all':host.closest('details').dataset.photo;
