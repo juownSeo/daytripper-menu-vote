@@ -500,7 +500,7 @@ function tryPlay(){
  if(!started){started=true;const n=(yt.getPlaylist()||[]).length;if(n>1){const r=new Uint32Array(1);crypto.getRandomValues(r);yt.playVideoAt(r[0]%n)}else yt.playVideo()}
  else yt.playVideo();
  label();
- const needTap=IN_APP||/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ const needTap=IN_APP;
  if(needTap&&!everPlayed){autoOpened=true;setMin(false);label('▶ 영상을 한 번 눌러 음악 켜기')}
  clearTimeout(checkT);
  checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st===1||st===3)return;if(needTap){autoOpened=true;setMin(false);label('광고 중이거나 멈춰 있으면 영상을 눌러주세요')}else{try{yt.playVideo()}catch(e){}}},1800);
