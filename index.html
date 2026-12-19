@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제목 미정.exe — 메뉴 사진 투표</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="메뉴 사진에 좋아요·싫어요를 마음껏 누르고 익명 댓글을 남기는 사내 투표판">
+<meta property="og:title" content="메뉴 사진 투표판 — 마음껏 누르세요">
+<meta property="og:description" content="사진 탭 = 좋아요 +1 · 싫어요 −1 · 무제한 · 익명 댓글">
+<meta property="og:image" content="img/P1036016.jpg">
+<meta name="theme-color" content="#d8382a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{--red:#d8382a;--red2:#b42a1e;--paper:#fff7e6;--ink:#1b1410;--green:#2f8f46;--yellow:#ffd23f;--grey:#c9c0b0;--shadow:4px 4px 0 var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:15px/1.6 "Galmuri11","Galmuri9",system-ui,sans-serif;background-color:#f6eee0;
+ background-image:linear-gradient(90deg,rgba(216,56,42,.55) 50%,transparent 50%),linear-gradient(rgba(216,56,42,.55) 50%,transparent 50%);
+ background-size:44px 44px;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:0 12px 40px}
+.win{background:var(--paper);border:3px solid var(--ink);box-shadow:var(--shadow);margin:16px 0}
+.bar{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:6px 8px;border-bottom:3px solid var(--ink);font-family:"Galmuri9",sans-serif;font-size:13px}
+.bar b{flex:1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:4px}.dots i{width:14px;height:14px;background:var(--paper);border:2px solid var(--ink);display:block}
+.btn{border:3px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px dashed var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top)}
+.hd{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.logo{flex:1;font-family:"Galmuri14","Galmuri11",sans-serif;font-size:20px;line-height:1.1}
+.logo small{display:block;font:11px "Galmuri9",sans-serif;color:#6b5f52}
+#bgm{padding:6px 10px;min-height:40px;font-size:13px}
+#bgm[aria-pressed=true]{background:var(--yellow)}
+.tick{background:var(--ink);color:var(--yellow);font-size:13px;overflow:hidden;white-space:nowrap;border-top:3px solid var(--ink)}
+.tick span{display:inline-block;padding:4px 0 4px 100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+</style>
+<header>
+ <div class="hd">
+  <div class="logo">제목 미정.exe<small id="sub">메뉴 사진 감별 투표판</small></div>
+  <button class="btn" id="bgm" aria-pressed="false" type="button">♪ BGM 켜기</button>
+ </div>
+ <div class="tick" aria-hidden="true"><span id="tickTxt">사진을 톡 누르면 좋아요 +1 ★ 싫어요는 −1 ★ 몇 번이든 무제한 ★ 댓글은 전부 익명 ★ 실시간 Top 3 바뀌는 중 ★</span></div>
+</header>
+
+<div class="wrap">
+
+<style>
+.hero{padding:14px}
+.hero h1{font:24px/1.15 "Galmuri14","Galmuri11",sans-serif;margin:0 0 6px}
+.hero p{margin:0 0 10px;font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px;text-align:center}
+.how div{border:2px solid var(--ink);background:#fff;padding:8px 4px}
+.how b{display:block;font:16px "Galmuri14",sans-serif}
+.clock{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;background:var(--yellow);border:2px solid var(--ink);padding:6px 10px}
+.clock b{font:16px "Galmuri14",sans-serif}
+#status{font-size:12px;color:#6b5f52;margin-top:6px}
+</style>
+<section class="win" aria-labelledby="h1">
+ <div class="bar"><b>안내문.txt</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="hero">
+  <h1 id="h1">어느 사진이 제일 먹음직스러운가요?</h1>
+  <p>마음에 드는 사진은 몇 번이든 누르세요. 점수 상위 3장으로 메뉴판과 인스타 톤을 정해요.</p>
+  <div class="how">
+   <div><b>사진 탭</b>좋아요 +1</div>
+   <div><b>✖ 버튼</b>싫어요 −1</div>
+   <div><b>무제한</b>연타 환영</div>
+  </div>
+  <div class="clock"><span id="clockLbl">투표 마감까지</span><b id="clock">--</b></div>
+  <div id="status">서버 연결 중…</div>
+ </div>
+</section>
+
+<style>
+.podium{padding:12px}
+.podium h2{font:18px "Galmuri14",sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.podium h2 small{font:11px "Galmuri9",sans-serif;color:#6b5f52}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;padding-top:18px}
+.pod{border:none;background:none;padding:0;text-align:center}
+.pod .ph{position:relative;aspect-ratio:1;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#eee center/cover no-repeat;transition:transform .3s}
+.pod:nth-child(1) .ph{transform:translateY(-12px)}
+.medal{position:absolute;left:-8px;top:-10px;width:34px;height:34px;border:3px solid var(--ink);display:grid;place-items:center;font:16px "Galmuri14",sans-serif;background:var(--yellow)}
+.pod:nth-child(2) .medal{background:#e6e6e6}.pod:nth-child(3) .medal{background:#e8a86b}
+.pod .nm{font-size:11px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .sc{font:15px "Galmuri14",sans-serif;color:var(--red2)}
+.pod.empty .ph{background:repeating-linear-gradient(45deg,#fff 0 8px,#f1e6d2 8px 16px)}
+.flash{animation:fl .6s}
+@keyframes fl{50%{background-color:var(--yellow)}}
+</style>
+<section class="win" aria-labelledby="h2">
+ <div class="bar"><b>실시간_순위.exe</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="podium">
+  <h2 id="h2"><span id="podTitle">지금 Top 3</span><small>점수 = 좋아요 − 싫어요</small></h2>
+  <div class="pods" id="pods"></div>
+ </div>
+</section>
+
+<style>
+.board{padding:10px 12px 12px}
+.board h2{font:18px "Galmuri14",sans-serif;margin:0 0 8px}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lb li{display:grid;grid-template-columns:34px 44px minmax(0,1fr) auto;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;padding:4px 8px 4px 4px;cursor:pointer;min-height:52px;position:relative}
+.lb li.t1{background:#fff1b3}.lb li.t2{background:#f0f0f0}.lb li.t3{background:#fbe0c7}
+.lb li.hid{display:none}
+.lb .rk{font:18px "Galmuri14",sans-serif;text-align:center}
+.lb .th2{width:44px;height:44px;border:2px solid var(--ink);background:#ddd center/cover}
+.lb .nm2{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .meter{height:8px;border:1px solid var(--ink);background:#f1e6d2;margin-top:3px}
+.lb .meter i{display:block;height:100%;background:var(--red);transition:width .5s}
+.lb .pt{font:15px "Galmuri14",sans-serif;text-align:right;min-width:52px}
+.mv{position:absolute;right:6px;top:-10px;font-size:11px;padding:0 4px;border:2px solid var(--ink);animation:mv 3s forwards}
+.mv.u{background:var(--yellow)}.mv.d{background:#d9d2c5}
+@keyframes mv{0%,80%{opacity:1}100%{opacity:0}}
+#more{margin-top:8px;width:100%;justify-content:center}
+.tabs{display:flex;gap:8px;margin:16px 0 0}
+.tabs .btn{flex:1;justify-content:center;font-size:14px}
+.tabs .btn[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.post.top .bar{color:var(--ink)}
+.post.top1{border-color:#b8860b;box-shadow:4px 4px 0 #b8860b,8px 8px 0 var(--ink)}.post.top1 .bar{background:var(--yellow)}
+.post.top2 .bar{background:#e6e6e6}.post.top3 .bar{background:#e8a86b}
+.post.top .rank{background:var(--ink);color:var(--yellow);font-size:14px;padding:3px 8px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--yellow);border:3px solid var(--ink);box-shadow:var(--shadow);padding:10px 14px;font:15px "Galmuri14",sans-serif;white-space:nowrap;animation:ts 2.4s forwards;pointer-events:none}
+@keyframes ts{0%{transform:translate(-50%,40px);opacity:0}12%,80%{transform:translate(-50%,0);opacity:1}100%{opacity:0}}
+</style>
+<section class="win" aria-labelledby="h4">
+ <div class="bar"><b>전체_순위표.exe</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="board">
+  <h2 id="h4">전체 순위</h2>
+  <ol class="lb" id="lb"></ol>
+  <button class="btn" id="more" type="button">전체 32장 다 보기</button>
+ </div>
+</section>
+<div class="tabs" role="group" aria-label="피드 정렬">
+ <button class="btn" type="button" data-sort="random" aria-pressed="true">섞어 보기</button>
+ <button class="btn" type="button" data-sort="rank" aria-pressed="false">순위대로 보기</button>
+</div>
+
+<style>
+.post .imgbox{position:relative;border-bottom:3px solid var(--ink);background:#222;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.post img{display:block;width:100%;height:auto}
+.rank{position:absolute;left:8px;top:8px;background:var(--paper);border:2px solid var(--ink);font-size:12px;padding:2px 6px}
+.pop{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;pointer-events:none;animation:pop .7s ease-out forwards}
+.pop.down{filter:grayscale(1)}
+@keyframes pop{0%{transform:scale(.3);opacity:1}60%{transform:scale(1.2) translateY(-20px);opacity:1}100%{transform:scale(1) translateY(-60px);opacity:0}}
+.act{display:flex;align-items:center;gap:8px;padding:10px;flex-wrap:wrap}
+.act .btn{padding:6px 10px}
+.up{background:#ffe1dc}.down{background:#e7e2da}
+.score{margin-left:auto;text-align:right;line-height:1.2}
+.score b{font:22px "Galmuri14",sans-serif;display:block}
+.score small{font-size:11px;color:#6b5f52}
+.bump{animation:bp .25s}
+@keyframes bp{50%{transform:scale(1.25)}}
+.cm{border-top:2px dashed var(--ink);padding:8px 10px 10px}
+.cm summary{cursor:pointer;font-size:13px;min-height:32px;display:flex;align-items:center}
+.closed .up,.closed .down{opacity:.45}
+</style>
+<main id="feed" aria-label="사진 피드"></main>
+
+<style>
+.guest{padding:12px}
+.guest h2{font:18px "Galmuri14",sans-serif;margin:0 0 4px}
+.guest p{margin:0 0 8px;font-size:13px;color:#6b5f52}
+.th{list-style:none;margin:0;padding:0}
+.th .th{margin-left:14px;padding-left:10px;border-left:2px solid var(--grey)}
+.c{padding:8px 0}
+.c .who{font-size:12px;color:#6b5f52;display:flex;gap:8px;align-items:center}
+.c .who b{color:var(--ink);font-weight:400;font-family:"Galmuri14",sans-serif}
+.c .tx{white-space:pre-wrap;word-break:break-word;margin:2px 0}
+.rep{border:none;background:none;padding:4px 0;font-size:12px;text-decoration:underline;min-height:32px}
+form.cf{display:grid;gap:6px;margin-top:6px}
+form.cf textarea{width:100%;min-height:64px;border:2px solid var(--ink);background:#fff;padding:8px;font-size:16px;resize:vertical}
+form.cf .row{display:flex;gap:8px;align-items:center}
+form.cf .row span{flex:1;font-size:12px;color:#6b5f52}
+.nickbox{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.nickbox input{flex:1;border:2px solid var(--ink);background:#fff;padding:8px;font-size:16px;min-height:44px}
+.none{font-size:13px;color:#6b5f52;padding:6px 0}
+footer{text-align:center;font-size:12px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);padding:8px;margin:16px 0}
+</style>
+<section class="win" aria-labelledby="h3">
+ <div class="bar"><b>방명록.bbs</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="guest">
+  <h2 id="h3">전체 수다방</h2>
+  <p>사진 말고 하고 싶은 말은 여기에. 전부 익명이에요.</p>
+  <label class="nickbox">내 닉네임 <input id="nick" maxlength="20" autocomplete="off"></label>
+  <div id="guestThread"></div>
+ </div>
+</section>
+<style>
+#mini{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:var(--paper);border:3px solid var(--ink);box-shadow:var(--shadow);width:min(260px,calc(100vw - 24px))}
+#mini .bar{padding:4px 8px;font-size:12px}
+#mini .ctl{display:flex;align-items:center;gap:6px;padding:6px}
+#mini .ctl button{width:40px;height:40px;border:2px solid var(--ink);background:#fff}
+#mTitle{flex:1;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ytbox{padding:0 6px 6px}
+</style>
+<div id="mini" hidden>
+ <div class="bar"><b>카세트.wav</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div id="ytbox" hidden><div id="yt"></div></div>
+ <div class="ctl"><button id="mPlay" type="button" aria-label="재생/일시정지">▶</button><button id="mNext" type="button" aria-label="다음 곡">⏭</button><span id="mTitle"></span></div>
+</div>
+<footer>투표·댓글은 익명으로 저장돼요 · 닉네임은 이 기기에서만 기억해요</footer>
+</div>
+
+<script>
+{
+const CONFIG={
+  ENDPOINT:'https://script.google.com/macros/s/AKfycbyzEuyDAtUZvE0d0JqwWTPEPjYhxf9H4AzlxAywde7moL9NIq5G6eOIoaVRdulq122Z/exec', // 앱스 스크립트 웹 앱 URL
+  DEADLINE:'2026-12-26T18:00:00+09:00',
+  POLL_MS:6000
+};
+// 배경음악 3곡 (열 때마다 순서가 섞여요). 둘 중 한 가지 방식으로 넣으면 돼요.
+//  - 음악 파일: music 폴더에 mp3를 넣고 {title:'곡 제목', file:'music/파일이름.mp3'}
+//  - 유튜브: 공식 영상 주소 끝의 ID로 {title:'곡 제목', youtube:'영상ID'}  (예: youtu.be/abc123XYZ → 'abc123XYZ')
+const TRACKS=[
+];
+const PHOTOS=[["P1035973-2",1080,1080],["P1035973-3",1080,1080],["P1035973",1080,1080],["P1035977-2",1080,1080],["P1035977-3",1080,1080],["P1035977",1080,1080],["P1035983-2",1080,721],["P1035983-3",1080,721],["P1035983-4",1080,721],["P1035983",1080,721],["P1035986-2",1080,1080],["P1035986-3",1080,1080],["P1035986",1080,1080],["P1036001-3",1080,1080],["P1036001",1080,1080],["P1036002-2",1080,1080],["P1036002-3",1080,1080],["P1036002",1080,1080],["P1036004-2",1080,1080],["P1036004",1080,1080],["P1036007-2",1080,1080],["P1036007",1080,1080],["P1036016-2",1080,1080],["P1036016-3",1080,1080],["P1036016",1080,1080],["P1036030-2",1080,1080],["P1036030-3",1080,1080],["P1036030",1080,1080],["P1036032-2",1080,1080],["P1036032",1080,1080],["P1036051-2",1080,1080],["P1036051",1080,1080]].map((p,i)=>({id:p[0],w:p[1],h:p[2],no:String(i+1).padStart(2,'0')}));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// 기기 ID · 닉네임
+let client=store.get('dt_client','');
+if(!client){client=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).slice(0,18);store.set('dt_client',client)}
+const ADJ=['배고픈','수상한','감성충만','바삭한','촉촉한','냉철한','눈치빠른','열정적인','졸린','진지한','까다로운','행복한'];
+const FOOD=['소시지','바나나','방울토마토','감자튀김','당근','오이','양상추','오렌지','우유','치즈'];
+let nick=store.get('dt_nick','');
+if(!nick){const r=new Uint32Array(2);crypto.getRandomValues(r);nick='익명의 '+ADJ[r[0]%ADJ.length]+' '+FOOD[r[1]%FOOD.length];store.set('dt_nick',nick)}
+$('nick').value=nick;
+$('nick').addEventListener('change',e=>{nick=e.target.value.trim().slice(0,20)||nick;e.target.value=nick;store.set('dt_nick',nick)});
+
+// 상태
+let server={totals:{},comments:[]};
+const pending={}; // photo -> {up,down} 아직 안 보낸 것
+const inflight={}; // 보내는 중
+let closed=false,online=false,demo=!CONFIG.ENDPOINT;
+if(demo){server=store.get('dt_demo',{totals:{},comments:[]})}
+
+const tot=id=>{const s=server.totals[id]||{up:0,down:0},p=pending[id]||{up:0,down:0},f=inflight[id]||{up:0,down:0};const up=s.up+p.up+f.up,down=s.down+p.down+f.down;return{up,down,score:up-down}};
+const ranking=()=>PHOTOS.map(p=>({p,t:tot(p.id)})).sort((a,b)=>b.t.score-a.t.score||b.t.up-a.t.up||a.p.no.localeCompare(b.p.no));
+
+// 픽셀 아이콘
+const px=(rows,color)=>{const s=rows.map((r,y)=>[...r].map((c,x)=>c==='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('');return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" width="20" height="20" shape-rendering="crispEdges" fill="${color}" aria-hidden="true">${s}</svg>`};
+const HEART=['.##.##.','#######','#######','.#####.','..###..','...#...'];
+const XX=['#.....#','.#...#.','..#.#..','...#...','..#.#..','.#...#.','#.....#'];
+const BUB=['#######','#.....#','#.....#','#######','.#.....','#......'];
+const iHeart=px(HEART,'#d8382a'),iX=px(XX,'#1b1410'),iBub=px(BUB,'#1b1410');
+const popSvg=(down)=>down?px(XX,'#1b1410').replace('width="20" height="20"','width="56" height="56"'):px(HEART,'#d8382a').replace('width="20" height="20"','width="56" height="56"');
+
+// 피드: 열 때마다(새로고침 포함) 순서를 무작위로 섞는다. 사진 번호(#01~)는 사진마다 고정.
+const FEED=PHOTOS.slice();
+for(let i=FEED.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[FEED[i],FEED[j]]=[FEED[j],FEED[i]]}
+$('feed').innerHTML=FEED.map(p=>`
+<article class="win post" id="post-${p.id}" data-id="${p.id}">
+ <div class="bar"><b>#${p.no} · ${p.id}.jpg</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="imgbox" data-act="tap">
+  <img src="img/${p.id}.jpg" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="메뉴 사진 ${p.no}번" draggable="false">
+  <span class="rank" data-rank></span>
+ </div>
+ <div class="act">
+  <button class="btn up" type="button" data-act="up" aria-label="좋아요 +1">${iHeart}<span data-up>0</span></button>
+  <button class="btn down" type="button" data-act="down" aria-label="싫어요 −1">${iX}<span data-down>0</span></button>
+  <div class="score"><b data-score>0</b><small>점수</small></div>
+ </div>
+ <details class="cm" data-photo="${p.id}"><summary>${iBub}&nbsp;댓글 <span data-cc>0</span>개</summary><div data-thread></div></details>
+</article>`).join('');
+
+function burst(box,x,y,down){const s=document.createElement('span');s.className='pop'+(down?' down':'');s.style.left=x+'px';s.style.top=y+'px';s.innerHTML=popSvg(down);box.appendChild(s);setTimeout(()=>s.remove(),700)}
+
+function addVote(id,kind){
+ if(closed)return say('투표가 마감됐어요. 결과는 위 Top 3에서 확인하세요.');
+ myLast=id;
+ (pending[id]=pending[id]||{up:0,down:0})[kind]++;
+ if(demo){const t=server.totals[id]=server.totals[id]||{up:0,down:0};t[kind]++;pending[id][kind]--;store.set('dt_demo',server)}
+ paintPost(id,true);paintPodium();scheduleFlush();
+}
+
+$('feed').addEventListener('click',e=>{
+ const post=e.target.closest('.post');if(!post)return;
+ const a=e.target.closest('[data-act]');if(!a)return;
+ const id=post.dataset.id;
+ if(a.dataset.act==='tap'){const r=a.getBoundingClientRect();burst(a,e.clientX-r.left,e.clientY-r.top,false);addVote(id,'up')}
+ else if(a.dataset.act==='up'){const b=post.querySelector('.imgbox');burst(b,b.clientWidth/2,b.clientHeight/2,false);addVote(id,'up')}
+ else if(a.dataset.act==='down'){const b=post.querySelector('.imgbox');burst(b,b.clientWidth/2,b.clientHeight/2,true);addVote(id,'down')}
+});
+$('feed').addEventListener('dblclick',e=>{if(e.target.closest('.imgbox'))e.preventDefault()});
+
+function paintPost(id,bump){
+ const el=$('post-'+id);if(!el)return;const t=tot(id);
+ el.querySelector('[data-up]').textContent=t.up;el.querySelector('[data-down]').textContent=t.down;
+ const sc=el.querySelector('[data-score]');sc.textContent=(t.score>0?'+':'')+t.score;
+ if(bump){sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}
+}
+// 순위 변화 애니메이션 (FLIP)
+function flip(box,ids,prefix){
+ const kids=ids.map(id=>$(prefix+id)).filter(Boolean);
+ const before=new Map(kids.map(k=>[k,k.getBoundingClientRect().top]));
+ let moved=false;kids.forEach((k,i)=>{if(box.children[i]!==k){moved=true}box.appendChild(k)});
+ if(!moved||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ kids.forEach(k=>{const d=before.get(k)-k.getBoundingClientRect().top;if(Math.abs(d)>1)k.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1.1)'})});
+}
+let prevRank={},showAll=false,sortMode='random',myLast=null,feedT=null;
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+$('lb').innerHTML=PHOTOS.map(p=>`<li id="lb-${p.id}" data-go="${p.id}"><span class="rk" data-r></span><span class="th2" style="background-image:url('img/${p.id}.jpg')"></span><span><div class="nm2">#${p.no} ${p.id}</div><div class="meter"><i data-m></i></div></span><span class="pt" data-p></span></li>`).join('');
+$('lb').addEventListener('click',e=>{const li=e.target.closest('[data-go]');if(li)$('post-'+li.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
+$('more').addEventListener('click',()=>{showAll=!showAll;$('more').textContent=showAll?'10위까지만 보기':'전체 32장 다 보기';paintRanks()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;sortMode=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===b));orderFeed(true)});
+function orderFeed(now){
+ clearTimeout(feedT);
+ const go=()=>flip($('feed'),(sortMode==='rank'?ranking().map(x=>x.p):FEED).map(p=>p.id),'post-');
+ if(now)go();else feedT=setTimeout(go,1500); // 연타 중에는 사진이 손가락 밑에서 도망가지 않게 잠깐 기다린다
+}
+function paintRanks(){
+ const r=ranking();const has=r.some(x=>x.t.up||x.t.down);const max=Math.max(1,...r.map(x=>Math.abs(x.t.score)));
+ r.forEach((x,i)=>{
+  const id=x.p.id,rank=i+1,el=$('post-'+id),li=$('lb-'+id);
+  if(el){el.querySelector('[data-rank]').textContent=has?(rank<=3?'TOP '+rank:rank+'위'):'';el.classList.toggle('top',has&&rank<=3);['top1','top2','top3'].forEach((c,k)=>el.classList.toggle(c,has&&rank===k+1))}
+  li.querySelector('[data-r]').textContent=rank;li.querySelector('[data-p]').textContent=(x.t.score>0?'+':'')+x.t.score+'점';
+  li.querySelector('[data-m]').style.width=Math.max(0,x.t.score)/max*100+'%';
+  li.className=(has&&rank<=3?'t'+rank:'')+(!showAll&&rank>10?' hid':'');
+  const pr=prevRank[id];
+  if(pr&&pr!==rank&&has&&(x.t.up||x.t.down)){li.querySelector('.mv')?.remove();li.insertAdjacentHTML('beforeend',`<span class="mv ${pr>rank?'u':'d'}">${pr>rank?'▲'+(pr-rank):'▼'+(rank-pr)}</span>`);
+   if(id===myLast&&pr>rank)toast(`#${x.p.no} ${pr}위 → ${rank}위로 올라갔어요!`)}
+  prevRank[id]=rank;
+ });
+ flip($('lb'),r.map(x=>x.p.id),'lb-');
+ if(sortMode==='rank')orderFeed(false);
+}
+let lastTop='';
+function paintPodium(){
+ const r=ranking().slice(0,3);const has=r.some(x=>x.t.up||x.t.down);
+ const key=r.map(x=>x.p.id).join();
+ $('pods').innerHTML=r.map((x,i)=>has?`<button class="pod" type="button" data-go="${x.p.id}"><div class="ph" style="background-image:url('img/${x.p.id}.jpg')"><span class="medal">${i+1}</span></div><div class="nm">#${x.p.no} ${x.p.id}</div><div class="sc">${x.t.score>0?'+':''}${x.t.score}점</div></button>`:`<div class="pod empty"><div class="ph"><span class="medal">${i+1}</span></div><div class="nm">비어 있음</div><div class="sc">첫 표를 기다리는 중</div></div>`).join('');
+ if(has&&lastTop&&key!==lastTop)$('pods').classList.add('flash'),setTimeout(()=>$('pods').classList.remove('flash'),600);
+ lastTop=key;paintRanks();
+}
+$('pods').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$('post-'+b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
+
+// 투표 묶어서 보내기
+let flushT=null;
+function scheduleFlush(){if(demo)return;clearTimeout(flushT);flushT=setTimeout(flush,1200)}
+async function flush(){
+ for(const id of Object.keys(pending)){
+  const p=pending[id];if(!p.up&&!p.down)continue;
+  if(inflight[id])continue;
+  const send={up:Math.min(p.up,300),down:Math.min(p.down,300)};
+  p.up-=send.up;p.down-=send.down;inflight[id]=send;
+  try{
+   const res=await post({action:'vote',photo:id,up:send.up,down:send.down,client});
+   if(res.ok){const t=server.totals[id]=server.totals[id]||{up:0,down:0};t.up+=send.up;t.down+=send.down}
+   else if(res.error==='closed'){closed=true;paintClosed()}
+   else{p.up+=send.up;p.down+=send.down}
+  }catch(err){p.up+=send.up;p.down+=send.down;say('전송이 잠깐 끊겼어요. 다시 보내는 중…')}
+  delete inflight[id];
+ }
+ if(Object.values(pending).some(p=>p.up||p.down))scheduleFlush();
+}
+async function post(body){const r=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+
+// 서버 동기화
+async function pull(){
+ if(demo){render();return}
+ try{
+  const r=await fetch(CONFIG.ENDPOINT+'?t='+Date.now());const d=await r.json();
+  if(d.ok){server={totals:d.totals||{},comments:d.comments||[]};closed=!!d.closed;online=true;say('');render()}
+ }catch(e){say('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해요.')}
+}
+function render(){PHOTOS.forEach(p=>paintPost(p.id));paintPodium();paintComments();paintClosed()}
+function say(t){$('status').textContent=demo?'미리보기 모드: 아직 서버가 연결되지 않아 이 기기에만 저장돼요.':(t||(online?'실시간 연결됨 · 몇 초마다 새로고침돼요':'서버 연결 중…'))}
+
+// 댓글
+function tree(list,parent){return list.filter(c=>(c.parent||'')===parent).sort((a,b)=>a.at-b.at)}
+function threadHTML(list,parent){const kids=tree(list,parent);if(!kids.length)return '';return `<ul class="th">${kids.map(c=>`<li class="c" data-cid="${esc(c.id)}"><div class="who"><b>${esc(c.nick)}</b><span>${ago(c.at)}</span></div><div class="tx">${esc(c.text)}</div><button class="rep" type="button" data-reply="${esc(c.id)}">답글 달기</button>${threadHTML(list,c.id)}</li>`).join('')}</ul>`}
+function formHTML(parent){return `<form class="cf" data-parent="${esc(parent)}"><textarea maxlength="300" placeholder="${parent?'답글을 남겨요 (익명)':'댓글을 남겨요 (익명)'}" required></textarea><div class="row"><span>${esc(nick)} 으로 등록돼요</span><button class="btn" type="submit">등록</button></div></form>`}
+const openForms={};
+function paintThread(host,photo){
+ const list=server.comments.filter(c=>c.photo===photo);
+ const drafts={};host.querySelectorAll('form.cf').forEach(f=>{drafts[f.dataset.parent]=f.querySelector('textarea').value});
+ const focused=document.activeElement&&host.contains(document.activeElement)?document.activeElement.closest('form')?.dataset.parent:null;
+ host.innerHTML=(list.length?threadHTML(list,''):'<div class="none">아직 댓글이 없어요. 첫 마디를 남겨보세요.</div>')+formHTML('');
+ (openForms[photo]||[]).forEach(pid=>{const li=host.querySelector(`[data-cid="${CSS.escape(pid)}"]`);if(li){const b=li.querySelector(':scope > .rep');b.insertAdjacentHTML('afterend',formHTML(pid))}});
+ host.querySelectorAll('form.cf').forEach(f=>{const v=drafts[f.dataset.parent];if(v)f.querySelector('textarea').value=v;if(focused!=null&&f.dataset.parent===focused)f.querySelector('textarea').focus()});
+ return list.length;
+}
+function paintComments(){
+ document.querySelectorAll('details.cm').forEach(d=>{const n=paintThread(d.querySelector('[data-thread]'),d.dataset.photo);d.querySelector('[data-cc]').textContent=n});
+ paintThread($('guestThread'),'all');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-reply]');if(!b)return;
+ const host=b.closest('[data-thread],#guestThread');const photo=host.id==='guestThread'?'all':host.closest('details').dataset.photo;
+ const pid=b.dataset.reply;const arr=openForms[photo]=openForms[photo]||[];
+ if(!arr.includes(pid))arr.push(pid);
+ paintThread(host,photo);
+ const f=host.querySelector(`form.cf[data-parent="${CSS.escape(pid)}"] textarea`);if(f)f.focus();
+});
+document.addEventListener('submit',async e=>{
+ const f=e.target.closest('form.cf');if(!f)return;e.preventDefault();
+ const ta=f.querySelector('textarea');const text=ta.value.trim();if(!text)return;
+ const host=f.closest('[data-thread],#guestThread');const photo=host.id==='guestThread'?'all':host.closest('details').dataset.photo;
+ const parent=f.dataset.parent;const btn=f.querySelector('button');btn.disabled=true;btn.textContent='등록 중…';
+ const local={id:'tmp'+Date.now(),at:Date.now(),photo,parent,nick,text};
+ try{
+  if(demo){local.id='d'+Date.now();server.comments.push(local);store.set('dt_demo',server)}
+  else{const r=await post({action:'comment',photo,parent,nick,text,client});if(!r.ok)throw 0;local.id=r.id;server.comments.push(local)}
+  ta.value='';if(parent){openForms[photo]=(openForms[photo]||[]).filter(x=>x!==parent)}
+  paintComments();
+ }catch(err){btn.disabled=false;btn.textContent='다시 등록';say('댓글을 못 보냈어요. 다시 눌러주세요.')}
+});
+function ago(t){if(!t)return '';const s=(Date.now()-t)/1000;if(s<60)return '방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';return Math.floor(s/86400)+'일 전'}
+
+// 마감 시계
+const END=new Date(CONFIG.DEADLINE).getTime();
+function tickClock(){
+ const left=END-Date.now();
+ if(left<=0){closed=true;paintClosed();return}
+ const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
+ $('clock').textContent=(d?d+'일 ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function paintClosed(){
+ if(!closed)return;document.body.classList.add('closed');
+ $('clockLbl').textContent='투표 마감!';$('clock').textContent='최종 결과 확정';
+ $('podTitle').textContent='최종 Top 3';
+ $('tickTxt').textContent='투표가 마감됐어요 ★ 최종 Top 3를 확인하세요 ★ 댓글은 계속 남길 수 있어요 ★';
+}
+
+// BGM: 곡 목록을 열 때마다 섞어서 차례로 재생. 곡이 끝나면 다음 곡.
+const list=TRACKS.slice();
+for(let i=list.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[list[i],list[j]]=[list[j],list[i]]}
+let cur=0,playing=false,audio=null,yt=null,ytReady=null;
+const mini=$('mini'),bgm=$('bgm');
+if(!list.length){bgm.textContent='♪ BGM 준비 중';bgm.disabled=true}
+function label(){$('mTitle').textContent=list[cur]?list[cur].title:'';bgm.setAttribute('aria-pressed',playing);bgm.textContent=playing?'♪ BGM 끄기':'♪ BGM 켜기';$('mPlay').textContent=playing?'❚❚':'▶';mini.hidden=!playing&&!mini.dataset.used}
+function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)});return ytReady}
+function stopAll(){if(audio){audio.pause()}if(yt&&yt.pauseVideo)yt.pauseVideo()}
+async function playCur(){
+ const t=list[cur];if(!t)return;stopAll();mini.dataset.used='1';
+ $('ytbox').hidden=!t.youtube;
+ if(t.youtube){
+  await loadYT();
+  if(!yt)yt=new YT.Player('yt',{width:200,height:113,videoId:t.youtube,playerVars:{autoplay:1,playsinline:1,rel:0},events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{if(e.data===0)next()}}});
+  else yt.loadVideoById(t.youtube);
+ }else{
+  if(!audio){audio=new Audio();audio.addEventListener('ended',next);audio.volume=.6}
+  if(!audio.src.endsWith(t.file))audio.src=t.file;
+  try{await audio.play()}catch(e){playing=false;label();return}
+ }
+ playing=true;label();
+}
+function next(){cur=(cur+1)%list.length;playCur()}
+function toggle(){if(!list.length)return;if(playing){stopAll();playing=false;label()}else playCur()}
+bgm.addEventListener('click',toggle);$('mPlay').addEventListener('click',toggle);$('mNext').addEventListener('click',()=>{cur=(cur+1)%list.length;playCur()});
+
+// 시작
+say('');render();tickClock();setInterval(tickClock,1000);
+pull();setInterval(()=>{if(!document.hidden)pull()},CONFIG.POLL_MS);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();else if(!demo)flush()});
+addEventListener('pagehide',()=>{if(!demo)flush()});
+}
+</script>
+</body>
+</html>
