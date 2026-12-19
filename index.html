@@ -209,7 +209,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:28px 18px 8px}
 {
 const CONFIG={
   ENDPOINT:'https://script.google.com/macros/s/AKfycbyzEuyDAtUZvE0d0JqwWTPEPjYhxf9H4AzlxAywde7moL9NIq5G6eOIoaVRdulq122Z/exec', // 앱스 스크립트 웹 앱 URL
-  DEADLINE:'2026-12-26T18:00:00+09:00',
+  DEADLINE:'2026-12-23T23:59:59+09:00',
   POLL_MS:6000
 };
 // 배경음악 3곡 (열 때마다 순서가 섞여요). 둘 중 한 가지 방식으로 넣으면 돼요.
@@ -363,7 +363,7 @@ async function pull(){
  if(demo){render();return}
  try{
   const r=await fetch(CONFIG.ENDPOINT+'?t='+Date.now());const d=await r.json();
-  if(d.ok){server={totals:d.totals||{},comments:d.comments||[]};closed=!!d.closed;online=true;say('');render()}
+  if(d.ok){server={totals:d.totals||{},comments:d.comments||[]};closed=!!d.closed||Date.now()>=END;online=true;say('');render()}
  }catch(e){say('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해요.')}
 }
 function render(){PHOTOS.forEach(p=>paintPost(p.id));paintPodium();paintComments();paintClosed()}
