@@ -56,6 +56,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
 .intro p{margin:0;color:var(--mute);font-size:15px}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;font-size:13px}
 .rules li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.tip{margin:14px 0 0;padding:10px 14px;background:var(--card);border-left:3px solid var(--yolk);border-radius:0 10px 10px 0;font-size:14px;color:var(--ink)}
+.tip b{color:var(--yolk);margin-right:6px}
 .clock{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
 .clock span{font-size:13px;color:var(--mute)}
 .clock b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -70,6 +72,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,247,236,.92);-webkit
   <li>연타 무제한</li>
   <li>댓글은 전부 익명</li>
  </ul>
+ <p class="tip"><b>참고</b> 구도가 같은 사진인 것 같아도 색감은 달라요! 비슷해 보여도 꼼꼼히 비교해 주세요.</p>
  <div class="clock"><span id="clockLbl">투표 마감까지</span><b id="clock">--</b></div>
  <div id="status">서버 연결 중…</div>
  <span class="note" id="tickTxt">* 배고플 때 누르면 점수가 후해지는 경향이 있어요</span>
