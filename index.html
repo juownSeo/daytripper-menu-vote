@@ -474,7 +474,7 @@ function paintClosed(){
 // BGM: 재생목록을 섞어서 재생. 곡이 끝나면 재생목록의 다음 곡으로(마지막 곡 뒤엔 처음으로).
 // 휴대폰 브라우저는 소리 있는 재생을 '사람이 직접 누른 순간'에만 허락해서, 플레이어를 미리 준비해 두고 터치 순간 바로 재생한다.
 // 그래도 막히면(주로 아이폰) 작은 영상 창을 펼쳐 '영상 한 번 눌러주세요'를 띄운다.
-let playing=false,yt=null,ready=false,want=false,userOff=false,checkT=null,autoOpened=false,started=false;
+let playing=false,yt=null,ready=false,want=false,userOff=false,checkT=null,autoOpened=false,started=false,errs=0,blocked=false,everPlayed=false;
 const mini=$('mini'),bgm=$('bgm'),mTitle=$('mTitle');
 if(!PLAYLIST){bgm.textContent='♪ 라디오 준비 중';bgm.disabled=true}
 function setMin(m){mini.classList.toggle('min',m);$('mExp').textContent=m?'▴':'▾'}
@@ -486,19 +486,21 @@ function initYT(){
   yt=new YT.Player('yt',{width:200,height:113,playerVars:{listType:'playlist',list:PLAYLIST,playsinline:1,rel:0,modestbranding:1},
    events:{onReady:()=>{ready=true;try{yt.setLoop(true);yt.setShuffle(true)}catch(e){}if(want)tryPlay()},
     onStateChange:e=>{
-     if(e.data===1){playing=true;clearTimeout(checkT);label();if(autoOpened){autoOpened=false;setTimeout(()=>setMin(true),1500)}}
+     if(e.data===1){playing=true;everPlayed=true;errs=0;clearTimeout(checkT);label();if(autoOpened){autoOpened=false;setTimeout(()=>setMin(true),1500)}}
      else if(e.data===2){playing=false;label()}
     },
-    onError:()=>{try{yt.nextVideo()}catch(e){}}}});
+    onError:e=>{errs++;if(errs>=3||[150,152,153].includes(e.data)){blocked=true;playing=false;want=false;clearTimeout(checkT);setMin(false);label(IN_APP?'이 앱 화면에선 음악이 막혀 있어요. 맨 위 안내대로 브라우저로 열어주세요':'음악을 불러오지 못했어요. 잠시 뒤 다시 눌러주세요')}else{try{yt.nextVideo()}catch(x){}}}}});
  };
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
 function tryPlay(){
+ if(blocked){mini.hidden=false;setMin(false);return}
  want=true;mini.hidden=false;
  if(!ready){label('불러오는 중…');return}
  if(!started){started=true;const n=(yt.getPlaylist()||[]).length;if(n>1){const r=new Uint32Array(1);crypto.getRandomValues(r);yt.playVideoAt(r[0]%n)}else yt.playVideo()}
  else yt.playVideo();
  label();
+ if(IN_APP&&!everPlayed){autoOpened=true;setMin(false);label('▶ 영상 화면을 한 번 눌러 음악 켜기')}
  clearTimeout(checkT);
  checkT=setTimeout(()=>{const st=yt.getPlayerState();if(st!==1&&st!==3){playing=false;autoOpened=true;setMin(false);label('▶ 영상 화면을 한 번 눌러주세요')}},1800);
 }
